@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossiê de Conteúdo — Serafim Engenharia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        serafim: {
+                            navy: '#0A142F', // Azul ultra escuro
+                            gold: '#D4AF37', // Dourado metálico
+                            sand: '#F8F6F0', // Fundo off-white elegante
+                            slate: '#8F9BB3', // Cinza técnico
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F6F0;
+            color: #1A202C;
+        }
+
+        /* Fundo estilo Blueprint (Planta Baixa) para o Header */
+        .bg-blueprint {
+            background-color: #0A142F;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+
+        /* Estilo Editorial - Bordas retas e sombras duras (anti-IA) */
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid #0A142F;
+            box-shadow: 6px 6px 0px 0px #0A142F;
+            transition: all 0.3s ease;
+        }
+        
+        .editorial-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px 0px #D4AF37;
+        }
+
+        .tag-pill {
+            border: 1px solid #0A142F;
+            background: transparent;
+            color: #0A142F;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        @media print {
+            body { background: white !important; font-size: 11pt; }
+            .no-print { display: none !important; }
+            .bg-blueprint { 
+                background: #0A142F !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact; 
+            }
+            .editorial-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E0 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            .print-text-white { color: white !important; -webkit-print-color-adjust: exact; }
+            .print-break-before { page-break-before: always; }
+        }
+
+        /* Scrollbar elegante */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8F6F0; }
+        ::-webkit-scrollbar-thumb { background: #0A142F; }
+    </style>
+</head>
+<body class="antialiased selection:bg-serafim-gold selection:text-serafim-navy pb-24">
+
+    <header class="bg-blueprint text-white pt-24 pb-16 px-6 lg:px-12 border-b-8 border-serafim-gold relative">
+        <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="h-px w-12 bg-serafim-gold"></div>
+                    <span class="font-display tracking-[0.2em] text-serafim-gold text-sm uppercase font-bold">Estratégia de Posicionamento</span>
+                </div>
+                <h1 class="font-display text-5xl md:text-7xl font-black text-white leading-tight mb-2 print-text-white uppercase tracking-tight">
+                    Calendário<br>de Conteúdo
+                </h1>
+                <h2 class="font-sans text-xl md:text-2xl text-slate-300 font-light print-text-white">
+                    Serafim Engenharia — Alta Performance
+                </h2>
+            </div>
+            
+            <button onclick="window.print()" class="no-print bg-serafim-gold hover:bg-white text-serafim-navy font-display font-bold uppercase tracking-wider py-4 px-8 border-2 border-transparent hover:border-serafim-navy transition-colors duration-300 flex items-center gap-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                Exportar Dossiê PDF
+            </button>
+        </div>
+    </header>
+
+    <div class="bg-serafim-navy text-white border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-white/10">
+            <div class="px-4">
+                <p class="text-serafim-slate text-xs font-display uppercase tracking-widest mb-1">Duração</p>
+                <p class="font-bold text-lg print-text-white">4 Semanas</p>
+            </div>
+            <div class="px-4">
+                <p class="text-serafim-slate text-xs font-display uppercase tracking-widest mb-1">Volume</p>
+                <p class="font-bold text-lg print-text-white">2 Posts / Semana</p>
+            </div>
+            <div class="px-4">
+                <p class="text-serafim-slate text-xs font-display uppercase tracking-widest mb-1">Distribuição</p>
+                <p class="font-bold text-lg print-text-white">Orgânico + Tráfego Pago</p>
+            </div>
+            <div class="px-4">
+                <p class="text-serafim-slate text-xs font-display uppercase tracking-widest mb-1">Lógica</p>
+                <p class="text-sm font-medium print-text-white">Terça: Autoridade<br>Quinta: Prova Social</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 pt-16 space-y-24">
+
+        <section>
+            <!-- Título da Semana -->
+            <div class="flex flex-col md:flex-row md:items-end gap-4 mb-10 border-b-2 border-serafim-navy pb-4">
+                <h2 class="font-display text-5xl font-black text-serafim-navy tracking-tighter">SEMANA 01</h2>
+                <div class="h-8 w-px bg-serafim-border hidden md:block mx-4"></div>
+                <p class="font-sans text-xl text-serafim-navy font-medium">Tema: <span class="text-serafim-gold italic">Apresentação do processo</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Dia: Terça -->
+                <article class="editorial-card flex flex-col h-full">
+                    <!-- Cabeçalho do Card -->
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">TERÇA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Reels 30–45s</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "Do terreno às chaves: como funciona construir com a Serafim"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-2 h-2 bg-serafim-gold"></div>
+                                <h4 class="font-display text-sm font-bold uppercase tracking-widest text-serafim-slate">Roteiro Técnico</h4>
+                            </div>
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-serafim-navy font-display">[0–3s]</strong> Cena de entrega de chaves ou fachada entregue. <br><span class="bg-gray-100 px-1 font-mono text-xs text-gray-600">TEXTO: "Você sabia que dá pra ter TUDO em um lugar só?"</span></p>
+                                <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-serafim-navy font-display">[3–18s]</strong> Voz do Bruno: "A maioria das pessoas que quer construir não sabe por onde começar. Banco? Projeto? Terreno? A gente resolve tudo isso por você."</p>
+                                <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-serafim-navy font-display">[18–35s]</strong> Mostrar etapas: <br>→ Aprovação de crédito <br>→ Escolha do terreno <br>→ Projetos <br>→ Execução <br>→ Entrega</p>
+                                <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-serafim-navy font-display">[35–45s]</strong> "Consulta gratuita — manda uma mensagem agora."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Legenda Padrão</span>
+                            <p class="text-sm text-gray-600 mb-3 mt-2">Construir a casa dos seus sonhos não precisa ser complicado. Na Serafim Engenharia, você tem um único parceiro do começo ao fim — do financiamento aprovado no banco até a entrega das chaves, com preço fechado e engenheiro responsável.<br><br>📲 Consulta gratuita no link da bio.</p>
+                            <p class="text-xs font-mono text-serafim-navy/60 break-words">#construcaoresidencial #itapetininga #engenhariacivil #casapropria #obraresidencial #financiamentoimobiliario #serafimengenharia</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer do Card -->
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO → WHATSAPP</p>
+                        <span class="border border-serafim-navy text-serafim-navy px-3 py-1 text-xs font-bold uppercase tracking-widest bg-serafim-sand">Mídia: Base A1 (Impulsionar)</span>
+                    </div>
+                </article>
+
+                <!-- Dia: Quinta -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">QUINTA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Carrossel (5-6)</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "Projeto em andamento — [tipo de obra + cidade]"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-2 h-2 bg-serafim-gold"></div>
+                                <h4 class="font-display text-sm font-bold uppercase tracking-widest text-serafim-slate">Estrutura Visual</h4>
+                            </div>
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 1 (Capa):</strong> Foto impactante. "Mais uma obra em andamento — e cada detalhe planejado."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 2:</strong> Foto estrutura. "Fase de [etapa]. Cronograma à risca."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 3:</strong> Detalhe técnico. "Qualidade técnica em cada etapa."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 4:</strong> Reunião cliente. "O cliente acompanha tudo. Transparência."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 5:</strong> Projeto/Render. "Do projeto à execução."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">SLIDE 6 (CTA):</strong> "Quer construir assim? Consulta gratuita."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Legenda Padrão</span>
+                            <p class="text-sm text-gray-600 mb-3 mt-2">Cada obra que a Serafim entrega começa muito antes do primeiro tijolo — começa no planejamento, no financiamento e no projeto. É assim que garantimos qualidade, prazo e preço fechado.<br>📍 [cidade] | 📐 [tipo de projeto]<br>Quer saber como funciona? Consulta no link da bio.</p>
+                            <p class="text-xs font-mono text-serafim-navy/60 break-words">#obraresidencial #construcaoresidencial #portfólio #engenhariacivil #preçofechado #serafimengenharia</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO → WHATSAPP</p>
+                        <span class="border border-serafim-border text-gray-400 px-3 py-1 text-xs font-bold uppercase tracking-widest">Orgânico</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="print-break-before">
+            <div class="flex flex-col md:flex-row md:items-end gap-4 mb-10 border-b-2 border-serafim-navy pb-4">
+                <h2 class="font-display text-5xl font-black text-serafim-navy tracking-tighter">SEMANA 02</h2>
+                <div class="h-8 w-px bg-serafim-border hidden md:block mx-4"></div>
+                <p class="font-sans text-xl text-serafim-navy font-medium">Tema: <span class="text-serafim-gold italic">Financiamento — o diferencial</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Dia: Terça -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">TERÇA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Carrossel (6-7)</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "5 erros que as pessoas cometem ao contratar uma construtora"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-2 h-2 bg-serafim-gold"></div>
+                                <h4 class="font-display text-sm font-bold uppercase tracking-widest text-serafim-slate">Estrutura Visual</h4>
+                            </div>
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">ERRO 1: Contratar pelo preço</strong> O orçamento mais barato esconde materiais inferiores. Peça escopo idêntico.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">ERRO 2: Sem contrato detalhado</strong> Sem memória descritiva, qualquer alteração vira custo extra.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">ERRO 3: Não verificar ART</strong> Todo engenheiro deve ter ART no CREA. Exija.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">ERRO 4: Sem cronograma assinado</strong> Sem documento, atraso não gera multa.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">ERRO 5: Iniciar sem crédito</strong> Financiamento não aprovado paralisa tudo.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Legenda Padrão</span>
+                            <p class="text-sm text-gray-600 mb-3 mt-2">Salva esse post — ele pode te poupar muito dinheiro e dor de cabeça. A maioria dos problemas acontece por falta de informação antes de assinar. Na Serafim, cada ponto desse é nosso processo padrão. Dúvidas? Manda nos comentários 👇</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> COMENTÁRIOS + LINK BIO</p>
+                        <span class="border border-serafim-navy text-serafim-navy px-3 py-1 text-xs font-bold uppercase tracking-widest bg-serafim-sand">Topo de Funil (Impulsionar)</span>
+                    </div>
+                </article>
+
+                <!-- Dia: Quinta -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">QUINTA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Reels 45–60s</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "Antes e depois — [tipo de obra]"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-2 h-2 bg-serafim-gold"></div>
+                                <h4 class="font-display text-sm font-bold uppercase tracking-widest text-serafim-slate">Roteiro Técnico</h4>
+                            </div>
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[0–3s]</strong> Terreno vazio. Texto: "ANTES". Transição rápida.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[5–25s]</strong> Obra finalizada. Texto: "DEPOIS". <br><span class="bg-gray-100 px-1 font-mono text-xs text-gray-600">VOZ: "Essa é a [obra] em [cidade]. Do planejamento à entrega em X meses. Preço fechado."</span></p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[25–40s]</strong> Detalhes premium em close. "Cada detalhe especificado em contrato."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[40–55s]</strong> CTA. "Quer construir assim? Manda uma mensagem."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Legenda Padrão</span>
+                            <p class="text-sm text-gray-600 mb-3 mt-2">De terreno a lar — esse é o trabalho que nos move.<br>📍 [cidade] | 📐 [metragem] m² | Padrão [médio/alto]<br>Preço global fechado. Prazo cumprido. Engenheiro responsável. Consulta gratuita no link da bio.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO → WHATSAPP</p>
+                        <span class="border border-serafim-navy text-serafim-navy px-3 py-1 text-xs font-bold uppercase tracking-widest bg-serafim-sand">Alto Engajamento (Impulsionar)</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex flex-col md:flex-row md:items-end gap-4 mb-10 border-b-2 border-serafim-navy pb-4">
+                <h2 class="font-display text-5xl font-black text-serafim-navy tracking-tighter">SEMANA 03</h2>
+                <div class="h-8 w-px bg-serafim-border hidden md:block mx-4"></div>
+                <p class="font-sans text-xl text-serafim-navy font-medium">Tema: <span class="text-serafim-gold italic">Processo e transparência</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Dia: Terça -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">TERÇA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Reels 30–45s</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "Você sabia que dá pra financiar a construção da sua casa?"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[0–4s] Gancho:</strong> "Quanto você precisa ganhar pra financiar uma casa de R$ 400 mil?"</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[4–20s] Desenvol:</strong> "Muita gente acha que precisa ter o valor todo. Com a Caixa, você constrói com entrada acessível e parcelas que cabem no bolso."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">[20–38s] Autoridade:</strong> "A Serafim cuida de tudo: simulamos, submetemos ao banco e só começamos a obra depois de aprovado. Sem surpresas."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Resumo Legenda</span>
+                            <p class="text-sm text-gray-600 mt-2">O financiamento é poderoso, mas poucos sabem usar. Nós cuidamos de tudo: simulação, análise, submissão e aprovação. Só começamos depois de tudo certo. Sem risco pra você.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO</p>
+                        <span class="border border-serafim-navy text-serafim-navy px-3 py-1 text-xs font-bold uppercase tracking-widest bg-serafim-sand">Persona: Sonhador Financiável</span>
+                    </div>
+                </article>
+
+                <!-- Dia: Quinta -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">QUINTA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Carrossel / Imagem</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "Novo projeto — [tipo + cidade]"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">Capa:</strong> Render do projeto ou foto do terreno com planta. "Novo projeto Serafim — [cidade]"</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">Slide 2:</strong> Render Frontal. "[X] m² | [X] quartos | Padrão [médio/alto]"</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">Slide 3:</strong> Detalhe. "Cada ambiente projetado para o estilo de vida."</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">Slide 4:</strong> Início de obra. "Aprovação concluída. Projeto na prefeitura aprovado. Obra iniciada."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 p-4 relative">
+                            <span class="absolute -top-3 left-4 bg-white px-2 font-display text-xs font-bold text-serafim-slate uppercase tracking-widest">Resumo Legenda</span>
+                            <p class="text-sm text-gray-600 mt-2">Mais um projeto tomando forma 🏗️ Do financiamento aprovado ao projeto na prefeitura — tudo cuidado por nós antes do 1º tijolo. Acompanhe a evolução aqui no perfil.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO</p>
+                        <span class="border border-serafim-border text-gray-400 px-3 py-1 text-xs font-bold uppercase tracking-widest">Orgânico</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="print-break-before">
+            <div class="flex flex-col md:flex-row md:items-end gap-4 mb-10 border-b-2 border-serafim-navy pb-4">
+                <h2 class="font-display text-5xl font-black text-serafim-navy tracking-tighter">SEMANA 04</h2>
+                <div class="h-8 w-px bg-serafim-border hidden md:block mx-4"></div>
+                <p class="font-sans text-xl text-serafim-navy font-medium">Tema: <span class="text-serafim-gold italic">Prova social e autoridade</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Dia: Terça -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">TERÇA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Carrossel Educ.</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "O que acontece entre a assinatura do contrato e a obra"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">1. Banco:</strong> Aprovação do financiamento. Só avançamos com crédito confirmado.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">2. Terreno:</strong> Validação documental, zoneamento e recuos.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">3. Projetos:</strong> Arquitetura, estrutural, elétrica e hidráulica aprovados.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">4. Cronograma:</strong> Prazos e valores definidos com transparência.</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display">5. Obra:</strong> Aí sim: obra começa, planejada e sem surpresas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO + COMENTÁRIOS</p>
+                    </div>
+                </article>
+
+                <!-- Dia: Quinta -->
+                <article class="editorial-card flex flex-col h-full">
+                    <div class="bg-serafim-navy text-white p-5 flex justify-between items-center border-b border-serafim-navy">
+                        <span class="font-display font-bold tracking-widest uppercase text-lg print-text-white">QUINTA</span>
+                        <span class="bg-serafim-gold text-serafim-navy text-xs font-black px-3 py-1 uppercase tracking-widest">Vídeo ou Tour</span>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 flex-grow flex flex-col">
+                        <h3 class="font-display text-2xl font-bold text-serafim-navy mb-6 leading-tight">
+                            "O que nosso cliente disse depois da entrega"
+                        </h3>
+                        
+                        <div class="mb-8 flex-grow">
+                            <div class="border-l-2 border-serafim-border pl-4 space-y-4">
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1">OPÇÃO A (Depoimento em Vídeo)</strong> Gravar na casa entregue (celular horizontal, luz natural). Editar para 40-50s. <br><span class="italic">Perguntas:</span> Como conheceu a Serafim? Maior surpresa? Prazo e preço foram cumpridos?</p>
+                                <p class="text-sm text-gray-700"><strong class="text-serafim-navy font-display block mb-1 mt-4">OPÇÃO B (Carrossel Tour)</strong> 8 a 10 fotos. 1.Fachada; 2.Sala; 3.Cozinha; 4.Master; 5.Banheiro; 6.Externa; 7.Detalhe; 8.Aérea; 9.Entrega; 10.CTA.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-t border-serafim-navy p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="font-display font-bold text-sm text-serafim-navy"><span class="text-serafim-slate">CTA:</span> LINK NA BIO</p>
+                        <span class="border border-serafim-navy text-serafim-navy px-3 py-1 text-xs font-bold uppercase tracking-widest bg-serafim-sand">Prova Social Suprema</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="print-break-before pt-12">
+            <h2 class="font-display text-3xl font-black text-serafim-navy tracking-tighter mb-6 uppercase border-b-2 border-serafim-navy pb-2 inline-block">Mapeamento Tático</h2>
+            
+            <div class="editorial-card overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-serafim-navy text-serafim-gold text-xs font-display uppercase tracking-widest">
+                            <th class="p-5 border-b border-serafim-navy w-24 text-center print-text-white">Semana</th>
+                            <th class="p-5 border-b border-l border-serafim-navy print-text-white">Terça (Educativo / Autoridade)</th>
+                            <th class="p-5 border-b border-l border-serafim-navy print-text-white">Quinta (Portfólio / Desejo)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-serafim-border hover:bg-gray-50">
+                            <td class="p-5 font-display font-black text-2xl text-center text-serafim-navy border-r border-serafim-border">01</td>
+                            <td class="p-5"><strong class="font-display text-serafim-navy">REELS:</strong> Como funciona construir com a Serafim</td>
+                            <td class="p-5 border-l border-serafim-border"><strong class="font-display text-serafim-navy">CARROSSEL:</strong> Obra em andamento</td>
+                        </tr>
+                        <tr class="border-b border-serafim-border hover:bg-gray-50">
+                            <td class="p-5 font-display font-black text-2xl text-center text-serafim-navy border-r border-serafim-border">02</td>
+                            <td class="p-5"><strong class="font-display text-serafim-navy">CARROSSEL:</strong> 5 erros ao contratar construtora</td>
+                            <td class="p-5 border-l border-serafim-border"><strong class="font-display text-serafim-navy">REELS:</strong> Antes e depois de obra entregue</td>
+                        </tr>
+                        <tr class="border-b border-serafim-border hover:bg-gray-50">
+                            <td class="p-5 font-display font-black text-2xl text-center text-serafim-navy border-r border-serafim-border">03</td>
+                            <td class="p-5"><strong class="font-display text-serafim-navy">REELS:</strong> Como financiar a construção da casa</td>
+                            <td class="p-5 border-l border-serafim-border"><strong class="font-display text-serafim-navy">CARROSSEL:</strong> Novo projeto em lançamento</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-5 font-display font-black text-2xl text-center text-serafim-navy border-r border-serafim-border">04</td>
+                            <td class="p-5"><strong class="font-display text-serafim-navy">CARROSSEL:</strong> O que acontece antes da obra começar</td>
+                            <td class="p-5 border-l border-serafim-border"><strong class="font-display text-serafim-navy">VÍDEO/CARROSSEL:</strong> Depoimento ou tour de entrega</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-serafim-slate text-xs font-display uppercase tracking-widest mt-24 mb-12 no-print">
+        <p>Documento Estratégico Reservado • Serafim Engenharia</p>
+    </footer>
+
+</body>
+</html>
